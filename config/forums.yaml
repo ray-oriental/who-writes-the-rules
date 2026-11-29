@@ -3,7 +3,7 @@
   description: An inclusive summit setting with a voluntary negotiated text.
   exclusive: false
   binding_level: low
-  source_ids: [C-GEN-02, C-GEN-01]
+  source_ids: [C-GEN-02, C-GEN-15, C-GEN-01]
 - id: bilateral_us_china
   name: China–US bilateral
   description: A two-party official dialogue. Other delegations have no seats here.

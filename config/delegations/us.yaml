@@ -109,12 +109,6 @@ brief: >-
   Never agree to loosen export controls inside this text. Follow the engine's stance and vote. Do not infer current policy or motives from the Paris non-signature.
 style: Direct, pragmatic, evidence-focused, and attentive to security and implementation cost.
 claims:
-  - id: C-US-01
-    claim: The United States was listed among the November 2024 institute-network launch participants.
-    used_in: [brief, attendance/us_expert_channel]
-    source: International Network of AI Safety Institutes, Mission Statement, 21 November 2024
-    url: https://www.nist.gov/system/files/documents/2024/11/20/Mission%20Statement%20-%20International%20Network%20of%20AISIs.pdf
-    confidence: high
   - id: C-US-02
     claim: China and the US held their first intergovernmental AI dialogue in Geneva on 14 May 2024.
     used_in: [facts, brief, attendance/us_bilateral_risk_channel]
@@ -163,10 +157,12 @@ claims:
   - id: C-US-09
     claim: In June 2025 the Commerce Department renamed the US AI Safety Institute the Center for AI Standards and Innovation (CAISI), kept within NIST, as industry's main government contact for testing commercial AI and a reviewer of foreign-developed systems.
     used_in: [facts, brief, red_lines/us_no_weights_transfer, must_haves/us_checkable_results]
-    source: Nextgov/FCW, Commerce rebrands its AI Safety Institute, 4 June 2025
-    url: https://nextgov.com/artificial-intelligence/2025/06/commerce-rebrands-its-ai-safety-institute/405803
+    source: US Department of Commerce, statement by Secretary Howard Lutnick on transforming the US AI Safety Institute into the Center for AI Standards and Innovation, 3 June 2025
+    url: https://www.commerce.gov/news/press-releases/2025/06/statement-us-secretary-commerce-howard-lutnick-transforming-us-ai
     confidence: medium
-    notes: Press report of the 3 June 2025 announcement. The Commerce statement itself returned an access error and was not read.
+    notes: >-
+      Official Commerce release; commerce.gov blocks automated readers, so open it in a browser before relying on it. It
+      announces the reform but does not describe the current terms of the 2024 institute agreements.
   - id: C-US-10
     claim: Since 7 October 2022 the Commerce Department's export controls have required licences for certain advanced computing chips and chip-making items going to the PRC.
     used_in: [facts, brief, attendance/us_export_agenda, red_lines/us_no_export_control_rollback]
@@ -205,11 +201,11 @@ claims:
 research:
   - id: R-US-01
     question: Was the US included in the institute network's 2024 launch roster?
-    why: facts and brief depend on C-US-01.
+    why: C-GEN-04 records the launch roster; the separate US claim C-US-01 was a duplicate and has been removed.
     status: found
     owner: ""
     leads: [NIST Mission Statement 21 November 2024]
-    claim_ids: [C-US-01]
+    claim_ids: [C-GEN-04]
   - id: R-US-02
     question: What exact topics and follow-up commitments did the two governments record after the Geneva AI talks?
     why: attendance/us_expert_channel, relations/china, and the limits of C-US-02 need both post-meeting accounts.

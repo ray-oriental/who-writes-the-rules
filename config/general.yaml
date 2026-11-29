@@ -11,7 +11,9 @@ claims:
     source: AI Action Summit, Statement on Inclusive and Sustainable AI, 11 February 2025, paragraph 4
     url: https://www.elysee.fr/admin/upload/default/0001/17/0efc53b2025d5bc1f0fc68556c41370cee166e7f.pdf
     confidence: high
-    notes: The later establishment date and current mandates need separate verification. This summit is a fictionalised setting.
+    notes: >-
+      Paris endorsed starting these two processes; it did not create the bodies. They were established by UN General
+      Assembly resolution A/RES/79/325 on 26 August 2025 (C-GEN-15). This summit is a fictionalised setting.
   - id: C-GEN-03
     claim: China and the US held their first intergovernmental AI dialogue in Geneva on 14 May 2024.
     used_in: [forums/bilateral_us_china]
@@ -90,6 +92,16 @@ claims:
     source: ""
     confidence: low
     notes: Team assumption. Document each party's actual linkage or separation of security restrictions and safety cooperation.
+  - id: C-GEN-15
+    claim: The UN General Assembly established the Global Dialogue on AI Governance and the Independent International Scientific Panel on AI in resolution A/RES/79/325, adopted by consensus on 26 August 2025.
+    used_in: [forums/un_multilateral]
+    source: UN General Assembly, resolution A/RES/79/325, 26 August 2025; UN pages for the Global Dialogue and the Scientific Panel, accessed 28 November 2026
+    url: https://www.un.org/global-dialogue-ai-governance/en
+    confidence: high
+    notes: >-
+      Confirms both bodies exist, the Dialogue dates (Geneva 6-7 July 2026 with 163 countries; New York 3-4 May 2027)
+      and the Panel's mandate (40 members, three-year term from 12 February 2026, annual report). It does not show that
+      states follow the Dialogue's outcomes, so the forum's binding_level stays low (C-GEN-01).
 research:
   - id: R-GEN-01
     question: Which voting electorate and approval stage does the ISO-like forum represent, and how should equal firm and expert votes be justified?
@@ -101,10 +113,16 @@ research:
   - id: R-GEN-02
     question: What are the adopted establishment date, participation rules, and mandates of the UN Dialogue and Scientific Panel?
     why: forums/un_multilateral and C-GEN-02 need adopted institutional evidence and a defensible binding_level.
-    status: todo
-    owner: ""
-    leads: [UN General Assembly resolution A/RES/79/325, "https://docs.un.org/en/A/RES/79/325", "https://www.un.org/global-dialogue-ai-governance/en/faq", UN pages returned access errors during this check]
-    claim_ids: [C-GEN-02, C-GEN-01]
+    status: found
+    owner: Em10Buendia
+    leads: [UN General Assembly resolution A/RES/79/325, "https://www.un.org/global-dialogue-ai-governance/en", "https://www.un.org/independent-international-scientific-panel-ai/en"]
+    notes: >-
+      Found by Em10Buendia, 28 November 2026. A/RES/79/325 was adopted by consensus on 26 August 2025 and establishes both the Global
+      Dialogue on AI Governance and the Independent International Scientific Panel on AI. The Dialogue is open to all
+      Member States; the inaugural meeting was in Geneva on 6-7 July 2026 with 163 countries, and the next is 3-4 May
+      2027 in New York. The Panel has 40 members serving a three-year term from 12 February 2026 and produces an annual
+      report that informs the Dialogue. Neither instrument creates binding obligations, so the forum keeps binding_level low.
+    claim_ids: [C-GEN-02, C-GEN-15, C-GEN-01]
   - id: R-GEN-03
     question: Which protocol makes jailbreak percentages, dangerous-capability tests, compute triggers, and uncertainty estimates comparable across participants?
     why: agenda_catalog/jailbreak_rate, dangerous_capability_eval, compute_threshold, and measurement_uncertainty depend on reproducible operational definitions.
@@ -115,9 +133,15 @@ research:
   - id: R-GEN-04
     question: What evidence supports independent verification through structured access and reciprocal acceptance of national results?
     why: agenda_catalog/model_access, verifier, mutual_recognition and the associated softening tags require evidence about technical and legal feasibility.
-    status: todo
-    owner: ""
-    leads: [National safety institute model-access agreements, structured access research, accredited laboratory mutual-recognition agreements, network joint assessments]
+    status: in_progress
+    owner: Em10Buendia
+    leads: [International Network of AI Safety Institutes, Joint Statement on Risk Assessment, 20 November 2024, "https://www.nist.gov/system/files/documents/2024/11/20/Joint%20Statement%20on%20Risk%20Assessment%20of%20Advanced%20AI%20Systems.pdf", CIPM Mutual Recognition Arrangement, 14 October 1999, "https://www.bipm.org/en/cipm-mra", IAEA INFCIRC/153 Article 28, China Global AI Governance Action Plan, 26 July 2025, paragraph 12, "https://www.mfa.gov.cn/eng/xw/zyxw/202507/t20250729_11679232.html"]
+    notes: >-
+      Started by Em10Buendia, 28 November 2026. Evidence for independent replication is solid (C-GEN-09); evidence for a working AI
+      regime of mutual recognition is not. Two adjacent precedents: metrology (CIPM MRA, 38 institutes, key comparisons)
+      and IAEA safeguards (independent measurement without access to weapon design). China calls for mutual recognition
+      platforms (C-CN-12), which is a policy commitment, not a working arrangement. Still missing: a technical-access
+      agreement with a non-allied state and any accreditation arrangement for AI test labs.
     claim_ids: [C-GEN-10, C-GEN-11, C-GEN-09]
   - id: R-GEN-05
     question: Which actual incident deadlines, capacity-funding commitments, and export-control disputes could replace the prototype defaults?

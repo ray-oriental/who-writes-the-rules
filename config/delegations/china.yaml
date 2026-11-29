@@ -14,7 +14,7 @@ facts:
   - text: China's Global AI Governance Initiative (October 2023) calls for respect for national sovereignty, AI under human control, a risk-based testing and assessment system, UN-framework governance, and rejects exclusive groups and unilateral coercive measures.
     source_ids: [C-CN-10]
   - text: China signed the Bletchley Declaration in November 2023 and the Paris AI Action Summit statement in February 2025.
-    source_ids: [C-CN-11]
+    source_ids: [C-CN-11, C-CN-17]
   - text: China's Global AI Governance Action Plan of July 2025 takes the UN as the main channel and proposes platforms where countries recognise one another's AI safety assessments; China also proposed a World AI Cooperation Organization.
     source_ids: [C-CN-12, C-CN-03]
   - text: In Geneva in May 2024 China took a firm position against US restrictions on AI, and in Lima in November 2024 Xi agreed with Biden that humans, not AI, should decide on nuclear weapons use.
@@ -167,7 +167,11 @@ claims:
     used_in: [attendance, walkout_triggers/cn_export_walkout, red_lines/cn_no_broad_export_controls]
     source: ""
     confidence: low
-    notes: Team assumption with partial support. Geneva and Lima (C-CN-14, C-CN-13) show China objecting to US restrictions and the 2023 Initiative (C-CN-10) opposes exclusive groups, but no source shows refusal or a walkout over an export-control agenda. Forum scores, Track 2 openness and the 0.7 propensity are balance parameters.
+    notes: >-
+      Team assumption with partial support, checked 28 November 2026. Geneva and Lima (C-CN-14, C-CN-13) show China
+      objecting to US restrictions, and the 2023 Initiative (C-CN-10) opposes exclusive groups; no source found shows a
+      refusal or a walkout over an export-control agenda. Forum scores, Track 2 openness and the 0.7 propensity are
+      balance parameters. Keep the game wording "in our game".
   - id: C-CN-06
     claim: The simulated regulator vetoes any proposal requiring outside testers to receive weights.
     used_in: [red_lines/cn_no_weights_access]
@@ -200,12 +204,22 @@ claims:
     confidence: high
     notes: Opened and read. It supports the stance on sovereignty, exclusive groups and testing. It says nothing specific about model weights or national execution of tests.
   - id: C-CN-11
-    claim: China is listed among the signatories of the Bletchley Declaration (1 November 2023) and signed the Paris AI Action Summit statement in February 2025, which the US and UK did not.
+    claim: China is listed among the signatories of the Bletchley Declaration (1-2 November 2023).
     used_in: [facts, brief]
-    source: "UK Government, The Bletchley Declaration, 1-2 November 2023 (signatory list); Al Jazeera on the Paris AI Action Summit, 12 February 2025"
+    source: UK Government, The Bletchley Declaration, 1-2 November 2023 (signatory list)
     url: https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023
     confidence: high
-    notes: Bletchley list opened on gov.uk. The Paris signature is from press reporting (https://www.aljazeera.com/news/2025/2/12/paris-ai-summit-why-wont-us-uk-sign-global-artificial-intelligence-pact); check the official signatory list.
+    notes: Signatory list opened on gov.uk on 28 November 2026. This claim covers Bletchley only; the Paris signature is C-CN-17.
+  - id: C-CN-17
+    claim: China signed the Paris AI Action Summit statement of February 2025, while the United States and the United Kingdom did not.
+    used_in: [facts]
+    source: Élysée Palace, Statement on Inclusive and Sustainable AI, 11 February 2025 (signatory list); corroborated by press reports of 11-12 February 2025
+    url: https://www.elysee.fr/admin/upload/default/0001/17/0efc53b2025d5bc1f0fc68556c41370cee166e7f.pdf
+    confidence: medium
+    notes: >-
+      The official signatory list is the Élysée PDF, which was not machine-readable here; open it in a browser before
+      printing. Press tallies of the number of signatories differ (reports range from 58 to 61), so do not state a count -
+      only that China signed and the US and UK did not.
   - id: C-CN-12
     claim: China's Global AI Governance Action Plan (26 July 2025) takes the UN as the main channel, supports platforms for mutual recognition of AI safety assessments, and backs capacity building for the Global South.
     used_in: [facts, brief, attendance/cn_club_with_recognition, must_haves/cn_recognise_results]
@@ -285,7 +299,11 @@ research:
     status: in_progress
     owner: ""
     leads: [May 2024 Geneva post-meeting readouts, July 2025 cooperation-organisation proposal, statements separating safety cooperation from technology restrictions]
-    notes: Found that China objects to US restrictions at Geneva and Lima (C-CN-14, C-CN-13) and rejects exclusive groups (C-CN-10). Still missing a source that links an export-control agenda to refusing or leaving a meeting.
+    notes: >-
+      Checked 28 November 2026 against the Chinese MFA readouts, MFA statements on US chip controls, the October 2023
+      Global AI Governance Initiative and the July 2025 Action Plan. They show opposition to US restrictions and to
+      exclusive groups (C-CN-10, C-CN-12, C-CN-14) but not that a refusal was triggered by an export-control agenda, nor a
+      walk-out, nor a decision to build a parallel standards forum. Remains in_progress: the behaviour is a game model.
     claim_ids: [C-CN-05, C-CN-03, C-CN-13, C-CN-14]
   - id: R-CN-07
     question: Which common protocols and reciprocal arrangements could reconcile national execution with independent scrutiny, and what concessions are plausible?
@@ -295,13 +313,15 @@ research:
     leads: [TC260 test methods, NIST network reproducibility statement, laboratory accreditation agreements, structured playtests]
     claim_ids: [C-CN-07, C-CN-09]
   - id: R-CN-08
-    question: What were the exact date, organisers, participants, and official or Track 2 status of the XIV Round of the U.S.-China Dialogue on AI and International Security?
+    question: What documented expert-level (Track 2) dialogue between Chinese and US participants exists, and how is it distinct from the official intergovernmental dialogue?
     why: attendance/cn_expert_channel and brief need a verified Track 2 precedent distinct from the 2024 official Geneva dialogue.
     status: todo
     owner: ""
-    leads: [Exact-title search for XIV Round of the U.S.-China Dialogue on AI and International Security, organiser programmes and institutional event archives, IDAIS Beijing March 2024]
-    notes: No matching event record was established in this search. Keep its date and status unresolved.
-    claim_ids: [C-CN-04, C-CN-05]
+    leads: [IDAIS Beijing consensus March 2024, "https://idais.ai/dialogue/idais-beijing/", Track 2 meeting records from Chinese and US think tanks, joint expert statements]
+    notes: >-
+      The earlier question asked about the "XIV Round" of the U.S.-China Dialogue on AI and International Security, but no
+      record of that round was found and no config item uses it. Narrowed to the Track 2 evidence the rule actually needs.
+    claim_ids: [C-CN-04]
   - id: R-CN-09
     question: What did the first US-China AI dialogue reported for November 2026 record, and did China treat it as official, bilateral and separate from export-control talks?
     why: attendance/cn_us_bilateral_channel and the realism of a China-hosted bilateral forum depend on C-CN-15.

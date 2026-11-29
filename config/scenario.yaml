@@ -1,4 +1,4 @@
-title: Who Writes the Rules for AI?
+﻿title: Who Writes the Rules for AI?
 tagline: Bring the delegations together and negotiate a standard they can verify.
 intro: >-
   You are a technical adviser at an international AI-safety summit.
@@ -9,4 +9,4 @@ repo_url: https://github.com/ray-oriental/who-writes-the-rules
 repo_branch: main
 chair_name: Summit chair
 player_role: Technical adviser
-seats: [china, us, eu, frontier_lab, global_south, evaluator]
+seats: [china, us, eu, frontier_lab, global_south, evaluator, compute_supplier]

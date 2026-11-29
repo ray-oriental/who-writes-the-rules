@@ -1,0 +1,192 @@
+# Positions are team modelling grounded in the cited claims; this is a composite supplier, not any real company.
+id: compute_supplier
+name: Advanced compute supplier
+short: SUP
+type: firm
+playable: true
+difficulty: medium
+owner: Em10Buendia
+summary: We sell the compute that every test standard counts. We want rules written against models, not against our products, and licensing that is published in advance.
+mandate: >-
+  Keep export licensing predictable and multilateral: published thresholds, published criteria and stated processing times,
+  and no retroactive restriction of sales already licensed. Testing obligations should attach to the model and the training
+  run, not to the chip. Test access we can host, but customer identities and product performance data stay protected.
+facts:
+  - text: Since October 2022, US export controls on advanced computing have required licences for certain AI chips and chip-making items going to the PRC.
+    source_ids: [C-SUP-01]
+  - text: Compute is a relatively effective governance lever because it is detectable, excludable and quantifiable, and is produced through an extremely concentrated supply chain.
+    source_ids: [C-SUP-02]
+  - text: The EU AI Act presumes high-impact capability above 10^25 FLOP of training compute, while allowing other criteria, so the boundary of one regulation is written as a number.
+    source_ids: [C-SUP-03]
+  - text: Industry groups ask that export controls be coordinated with allies and narrowly targeted, because unilateral controls put compliant firms at a disadvantage.
+    source_ids: [C-SUP-04]
+relations:
+  china: A very large customer market for non-restricted products; we want predictable licensing, not a controls-for-safety bargain.
+  us: We implement US controls and ask for published criteria and processing times; we oppose restrictions our allies do not match.
+  eu: One comparable compliance route is better than a second dossier; how the product scope is defined concerns us more than process rules.
+  frontier_lab: Our customers. We will not share their weights or customer data; safeguarded testing capacity is what we can offer.
+  global_south: Compute access and evaluator training are the practical offer; a standard only we can run is not in our interest either.
+  evaluator: Access to hardware and performance documentation under safeguards, but not customer identities.
+voices: []
+internal_resolution: lead_voice
+attendance:
+  attend_threshold: 3
+  base_willingness: {un_multilateral: 3, bilateral_us_china: 1, likeminded_club: 4, standards_body: 5}
+  conditions:
+    - id: sup_export_agenda
+      when: {agenda_includes: export_controls}
+      modifier: 1
+      say: Licensing terms decide our order book, so we will be in the room when restrictions are on the table.
+      source_ids: [C-SUP-01, C-SUP-04]
+    - id: sup_standards_home
+      when: {forum: standards_body}
+      modifier: 1
+      say: A technical committee is where our products are defined; our engineers belong there.
+      source_ids: [C-SUP-02]
+    - id: sup_expert_channel
+      when: {format: track2}
+      modifier: 2
+      say: An expert dialogue on methods and definitions is work we can do without political cover.
+      source_ids: [C-SUP-02]
+  parallel_forum_propensity: 0.4
+  track2_willingness: 7
+red_lines:
+  - id: sup_no_broad_controls
+    label: No blanket chip restrictions
+    when: {clause: export_controls, param: scope, equals: broad}
+    say: A blanket restriction on chips treats a commercial product as a weapon; we cannot support a text that says so.
+    source_ids: [C-SUP-01, C-SUP-04]
+must_haves:
+  - id: sup_model_scope
+    label: Testing obligations on models, not on chips
+    when: {clause: compute_threshold, param: flop, in: ["1e25", "1e26"]}
+    weight: 2
+    softenable_by: [measurement_error]
+    soften_amount: 1
+    max_soften: 1
+    say: Write the testing trigger against training runs, not against the hardware we ship.
+    source_ids: [C-SUP-02, C-SUP-03]
+  - id: sup_predictable_licensing
+    label: Published and predictable licensing
+    when: {clause: export_controls, param: scope, equals: targeted}
+    weight: 2
+    softenable_by: [mutual_recognition]
+    soften_amount: 1
+    max_soften: 1
+    say: Targeted controls with published criteria and stated processing times are workable; open-ended ones are not.
+    source_ids: [C-SUP-01, C-SUP-04]
+  - id: sup_shared_facility
+    label: Host a safeguarded shared test facility
+    when: {clause: capacity_building, param: facility, equals: shared_test_facility}
+    weight: 1
+    softenable_by: [capacity_support]
+    soften_amount: 1
+    max_soften: 1
+    say: We can host shared testing capacity if the access terms protect our customers and our designs.
+    source_ids: [C-SUP-06]
+vote_threshold: 2
+side_payment_values: {shared_test_set: 1, capacity_support: 1, host_test_facility: 2, evaluation_exchange: 0}
+trust_initial: 0
+walkout_triggers: []
+brief: >-
+  You are a composite advanced-computing supplier, with no authority to speak for any real company.
+  Draw on the published record: US export controls on advanced computing since October 2022 (C-SUP-01), the finding that
+  compute is detectable, excludable and quantifiable and comes from a concentrated supply chain (C-SUP-02), the EU AI Act's
+  10^25 FLOP presumption (C-SUP-03), and industry requests for allied, targeted controls (C-SUP-04).
+  Your products are the object of the rules: a chip is named in export controls, and a training run is named in testing rules.
+  You oppose blanket chip restrictions (red line), ask that testing obligations attach to models, want published licensing
+  criteria, and would host shared testing capacity under safeguards.
+  Your forum scores, vote threshold, side-payment values and relationships are assumptions (C-SUP-05 to C-SUP-07); follow
+  the engine's stance and vote rather than inventing new positions.
+  Never claim that a published framework proves compliance, and never disclose customer identities or model weights.
+style: Commercial, technical and direct about costs; speaks in licensing timescales rather than sovereignty.
+claims:
+  - id: C-SUP-01
+    claim: Since 7 October 2022 the US Commerce Department's export controls have required licences for certain advanced computing chips and chip-making items going to the PRC.
+    used_in: [facts, attendance/sup_export_agenda, red_lines/sup_no_broad_controls, must_haves/sup_predictable_licensing, brief]
+    source: Bureau of Industry and Security, Commerce Implements New Export Controls on Advanced Computing and Semiconductor Manufacturing Items to the PRC, 7 October 2022
+    url: https://www.bis.gov/press-release/commerce-implements-new-export-controls-advanced-computing-semiconductor-manufacturing-items-peoples
+    confidence: high
+    notes: Describes the 2022 rules only; the 2023 updates and later changes need their own sources. The claim is that the restriction is defined on items, not that any particular product is covered.
+  - id: C-SUP-02
+    claim: AI-relevant compute is detectable, excludable and quantifiable and is produced through an extremely concentrated supply chain, which makes it an effective point for governments to govern AI.
+    used_in: [facts, attendance/sup_standards_home, attendance/sup_expert_channel, must_haves/sup_model_scope, brief]
+    source: Sastry et al., Computing Power and the Governance of Artificial Intelligence, arXiv:2402.08797, 13 February 2024
+    url: https://arxiv.org/abs/2402.08797
+    confidence: high
+    notes: A research paper's analysis, not a statement of law. It supports why compute is governed; it does not show how a supplier would bargain.
+  - id: C-SUP-03
+    claim: The EU AI Act presumes high-impact capabilities for general-purpose AI trained above 10^25 FLOP, while designation can also use other criteria.
+    used_in: [facts, must_haves/sup_model_scope, brief]
+    source: European Commission, General-Purpose AI Models in the AI Act, questions and answers on systemic risk
+    url: https://digital-strategy.ec.europa.eu/en/faqs/general-purpose-ai-models-ai-act-questions-answers
+    confidence: high
+    notes: Same source as the shared claim C-GEN-08; kept local so this file is self-contained. A compute trigger is one legal criterion, not a safety finding.
+  - id: C-SUP-04
+    claim: Semiconductor industry groups have asked that export controls be narrowly targeted and applied together with allies, arguing that unilateral controls put compliant firms at a competitive disadvantage.
+    used_in: [facts, attendance/sup_export_agenda, red_lines/sup_no_broad_controls, must_haves/sup_predictable_licensing, brief]
+    source: BusinessKorea, report on the Semiconductor Industry Association's submission to the Bureau of Industry and Security, January 2025
+    url: https://www.businesskorea.co.kr/news/articleView.html?idxno=210743
+    confidence: medium
+    notes: Trade-press report of an industry submission. Open the SIA's own filed comment before quoting it as the association's exact position.
+  - id: C-SUP-05
+    claim: The composite supplier treats a blanket export-control clause on chips as a red line and votes no on a text that declares hardware the regulated object.
+    used_in: [red_lines/sup_no_broad_controls]
+    source: ""
+    confidence: low
+    notes: Team assumption inferred from C-SUP-01 and C-SUP-04, which show controls target items and firms bear the compliance cost, but not a negotiating veto.
+  - id: C-SUP-06
+    claim: The composite supplier's negotiable priorities are a model-based testing trigger, published licensing criteria and safeguarded shared testing capacity; the weights and softening amounts are balance parameters.
+    used_in: [must_haves/sup_model_scope, must_haves/sup_predictable_licensing, must_haves/sup_shared_facility]
+    source: ""
+    confidence: low
+    notes: Team assumption. No source states a supplier's priorities in a safety-testing negotiation.
+  - id: C-SUP-07
+    claim: A firm seat with neutral trust, a vote threshold of two, these side-payment values and these relationships is a useful bargaining simplification.
+    used_in: [summary, mandate, relations, vote_threshold, side_payment_values, trust_initial, style]
+    source: ""
+    confidence: low
+    notes: Team assumption. The seat represents a category of firms whose business models differ widely.
+research:
+  - id: R-SUP-01
+    question: What official positions has the semiconductor industry published on AI safety testing and evaluation, as distinct from export controls?
+    why: summary, mandate, facts and brief depend on C-SUP-02 and C-SUP-04.
+    status: todo
+    owner: ""
+    leads: [Semiconductor Industry Association comments to BIS, "https://www.businesskorea.co.kr/news/articleView.html?idxno=210743", industry responses to the EU AI Act standardisation request, national AI safety institute industry days]
+    claim_ids: [C-SUP-02, C-SUP-04]
+  - id: R-SUP-02
+    question: Which AI-governance meetings and standards bodies do chip suppliers attend or decline, and why?
+    why: attendance/sup_standards_home, sup_expert_channel and parallel_forum_propensity depend on C-SUP-06.
+    status: todo
+    owner: ""
+    leads: [ISO/IEC JTC 1/SC 42 participant lists, ITU AI standards participation, Bletchley and Seoul summit delegations, company sustainability and policy reports]
+    claim_ids: [C-SUP-06]
+  - id: R-SUP-03
+    question: What is the documented industry position on export-control scope and on treating hardware as the regulated object?
+    why: red_lines/sup_no_broad_controls and must_haves/sup_predictable_licensing depend on C-SUP-01 and C-SUP-04.
+    status: todo
+    owner: ""
+    leads: [SIA comments filed with BIS, company 10-K risk factors, Dutch and Japanese licensing arrangements for chip tools]
+    claim_ids: [C-SUP-01, C-SUP-04, C-SUP-05]
+  - id: R-SUP-04
+    question: Who does the industry want to run tests, who should verify them, and should results be recognised across borders?
+    why: must_haves/sup_model_scope and sup_shared_facility depend on C-SUP-06.
+    status: todo
+    owner: ""
+    leads: [industry submissions to AI-testing consultations, institute partnerships with compute providers, shared-facility proposals]
+    claim_ids: [C-SUP-06]
+  - id: R-SUP-05
+    question: What documented examples of cooperation and disagreement do suppliers have with states, labs and evaluators?
+    why: relations and trust_initial depend on C-SUP-07.
+    status: todo
+    owner: ""
+    leads: [export-licence disputes and public statements, joint industry-government test facilities, chip-sector statements on AI safety summits]
+    claim_ids: [C-SUP-07]
+  - id: R-SUP-06
+    question: Do suppliers have internally different positions on export controls (legal/compliance versus sales), and who decides?
+    why: voices and internal_resolution are empty by default and need evidence if a split is added.
+    status: todo
+    owner: ""
+    leads: [company policy statements, investor calls, enforcement actions and compliance disclosures]
+    claim_ids: [C-SUP-07]
