@@ -17,12 +17,12 @@ const reasonable: [string, Params][] = [
   ['mutual_recognition', {}], ['incident_reporting', {}], ['capacity_building', {}],
 ];
 
-async function begin(seat = 'china', format: 'track1' | 'track2' = 'track1', agenda_scope = 'tests_verification') {
+async function begin(seat = 'china', format: 'track1' | 'track2' = 'track1', agenda_scope = 'tests_verification', leaveOut: string[] = []) {
   let state = engine.createGame(config, { id: 'simulation', seed: 7, now: 10 });
   state = engine.chooseSeat(config, state, seat, 20);
   state = engine.leaveRoleCard(config, state, 30);
   state = engine.submitQuiz(state, 'pre', ['Governments, labs, and auditors must balance secrecy and verification.'], 40);
-  const invited = config.scenario.seats.filter(id => id !== seat);
+  const invited = config.scenario.seats.filter(id => id !== seat && !leaveOut.includes(id));
   state = engine.convene(config, state, { forum: 'un_multilateral', agenda_scope, format, invited }, 50);
   const attendance = await writeDeclineLetters(config, roles, state);
   expect(attendance.fallback).toBe(false);
@@ -54,7 +54,7 @@ describe('offline simulation with the shipped configuration', () => {
       return vote(table(room, reasonable));
     };
     const voted = await play();
-    expect(voted.votes.at(-1)).toMatchObject({ passed: true, needed: 4 });
+    expect(voted.votes.at(-1)).toMatchObject({ passed: true, needed: 5 });
     const again = await play();
     expect(again.votes).toEqual(voted.votes);
     expect(again.messages).toEqual(voted.messages);
@@ -96,7 +96,9 @@ describe('offline simulation with the shipped configuration', () => {
   });
 
   it('opens expert dialogue on a narrower agenda and carries its annex into an official meeting', async () => {
-    const official = await begin('us', 'track1', 'tests_export_controls');
+    // The compute supplier is left out: its must-haves (export-control licensing, a shared test facility) cannot be met
+    // inside the Track 2 scope, and this test is about carrying the annex, not about that seat's vote.
+    const official = await begin('us', 'track1', 'tests_export_controls', ['compute_supplier']);
     expect(official.attendance.find(item => item.delegation === 'china')?.status).toBe('decline');
     const expert = engine.startTrack2(config, official, 60);
     expect(expert.attendance.find(item => item.delegation === 'china')?.status).toBe('attend');
@@ -115,7 +117,7 @@ describe('offline simulation with the shipped configuration', () => {
 
   it('offers the expert channel or a clean ending after walkouts cost quorum', async () => {
     const room = engine.enterRoom(config, await begin(), 60);
-    const depleted = { ...room, walkouts: room.attendance.filter(item => item.status === 'attend').slice(0, 3)
+    const depleted = { ...room, walkouts: room.attendance.filter(item => item.status === 'attend').slice(0, config.rules.quorum)
       .map(item => ({ delegation: item.delegation, cycle: 1, round: 1, trigger: 'test', say: 'We are leaving.' })) };
     expect(engine.quorumMet(config, depleted)).toBe(false);
     expect(engine.canStartTrack2(config, depleted)).toBe(true);

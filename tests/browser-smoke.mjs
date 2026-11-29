@@ -107,7 +107,7 @@ try {
   await page.getByRole('link', { name: 'Research', exact: true }).click();
   await heading('Research dossiers').waitFor();
   const research = page.getByRole('navigation', { name: 'Research dossiers' });
-  assert.equal(await research.getByRole('link').count(), 7);
+  assert.equal(await research.getByRole('link').count(), 8);
   for (const delegation of ['us', 'eu', 'frontier_lab', 'global_south', 'evaluator', 'china']) {
     await research.locator('a[href="#/research/' + delegation + '"]').click();
     await page.getByText('config/delegations/' + delegation + '.yaml', { exact: true }).waitFor();
@@ -152,6 +152,8 @@ try {
   await page.getByText('Tests and verification', { exact: true }).click();
   await page.locator('.convene__format summary').click();
   await page.getByText('Expert dialogue (Track 2)', { exact: true }).click();
+  // The compute supplier's must-haves (licensing terms, a shared test facility) cannot be met inside the Track 2 scope.
+  await toggleGuest('Advanced compute supplier');
   await button('Convene').click();
   await button('Enter the room').click();
   for (const id of ['jailbreak_rate', 'dangerous_capability_eval', 'compute_threshold', 'verifier', 'model_access']) {

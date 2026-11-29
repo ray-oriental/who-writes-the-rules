@@ -50,7 +50,7 @@ describe('browser delegation editing', () => {
       const yaml = editor.toYaml(delegation);
       expect(yaml.split('\n')[0]).toBe(`# Edited in the delegation editor. Commit this file as ${editor.filePath(delegation.id)}`);
       expect(delegationSchema.parse(load(yaml))).toEqual(delegation);
-      expect(yaml).not.toMatch(/^owner:|^lead_voice: $|&ref_|\*ref_/m);
+      expect(yaml).not.toMatch(/^owner: (""|'')?$|^lead_voice: $|&ref_|\*ref_/m);
     }
     const raw = load(editor.toYaml(blank)) as Record<string, unknown>;
     expect(Object.keys(raw)).toEqual([

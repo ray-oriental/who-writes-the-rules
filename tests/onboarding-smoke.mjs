@@ -41,7 +41,7 @@ try {
       await page.getByText(/^The official summit ended before a vote was held./).waitFor();
       await page.getByText('Show the round table', { exact: true }).click();
       assert.equal(await page.getByRole('group', { name: 'Round table at the close of the summit' })
-        .getByRole('img', { name: /: Not invited$/ }).count(), 4);
+        .getByRole('img', { name: /: Not invited$/ }).count(), 5);
       await screenshot('no-official-vote');
     } else {
       await button('Enter the room').click();

@@ -70,7 +70,7 @@ async function attendanceFor(seat: string, forum: string, scope: string, invited
 describe('China seat', () => {
   it('wins with national execution, mutual recognition and arguments about verification without weights', async () => {
     const voted = await play({ seat: 'china', clauses: nationalPackage, speech: allArguments });
-    expect(lastVote(voted)).toMatchObject({ passed: true, needed: 4 });
+    expect(lastVote(voted)).toMatchObject({ passed: true, needed: 5 });
     expect(detail(voted, 'china').missing).toEqual([]);
     expect(detail(voted, 'china').satisfied).toEqual(['national_execution', 'cn_workable_tests', 'cn_recognise_results']);
     expect(verdict(voted).outcome).toMatchObject({ passed: true, type: 'full_agreement' });
@@ -140,7 +140,7 @@ describe('China seat', () => {
 describe('US seat', () => {
   it('wins with third-party verification, structured access and sovereignty-respecting arguments', async () => {
     const voted = await play({ seat: 'us', clauses: thirdPartyPackage, speech: usArguments });
-    expect(lastVote(voted)).toMatchObject({ passed: true, needed: 4 });
+    expect(lastVote(voted)).toMatchObject({ passed: true, needed: 5 });
     expect(detail(voted, 'us').missing).toEqual([]);
     expect(detail(voted, 'us').satisfied).toEqual(['us_dangerous_capabilities', 'us_checkable_results', 'us_safeguarded_access']);
     expect(detail(voted, 'china').vote).toBe('yes');
