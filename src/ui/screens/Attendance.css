@@ -122,3 +122,26 @@
   flex-direction: column;
   gap: var(--space-4);
 }
+
+.attendance__other {
+  margin-top: var(--space-3);
+}
+
+.attendance__other > summary {
+  cursor: pointer;
+  font-weight: var(--weight-medium);
+  color: var(--ink-2);
+}
+
+.attendance__choices {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.attendance__choice {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+  max-width: 46ch;
+}

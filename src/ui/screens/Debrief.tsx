@@ -5,6 +5,7 @@ import { DelegationBadge } from '../components/DelegationBadge';
 import { Icon } from '../components/Icon';
 import { Chip, ScreenHead, type ChipTone } from '../components/Misc';
 import { listNames, useDelegations } from '../lib/delegations';
+import { chinaLens, type ChinaLens } from '../lib/chinaLens';
 import { outcomeLabels, tableStatus } from '../lib/play';
 import { href } from '../router';
 import { ActionBar } from './ActionBar';
@@ -44,6 +45,32 @@ function Fold({ title, children, open }: { title: ReactNode; children: ReactNode
   </details>;
 }
 
+const LENS_TONE: Record<ChinaLens['status'], ChipTone> = {
+  voted_yes: 'ok', voted_no: 'danger', absent: 'warn', excluded: 'neutral', walked_out: 'danger', no_vote: 'neutral',
+};
+const LENS_LABEL: Record<ChinaLens['status'], string> = {
+  voted_yes: 'Voted yes', voted_no: 'Voted no', absent: 'Stayed away', excluded: 'Not invited', walked_out: 'Walked out', no_vote: 'No vote',
+};
+
+/** Every game, whichever seat was played, read back through China's positions and their sources. */
+function ChinaLensCard({ lens }: { lens: ChinaLens }) {
+  return <section className="debrief__lens" aria-labelledby="debrief-lens">
+    <p className="t-eyebrow">{lens.isPlayer ? 'Your delegation, in the real world' : 'Chinese diplomacy'}</p>
+    <h2 className="debrief__lens-title" id="debrief-lens">
+      {lens.isPlayer ? 'How China’s positions fared' : 'Seen from Beijing'}
+      <Chip tone={LENS_TONE[lens.status]}>{LENS_LABEL[lens.status]}</Chip>
+    </h2>
+    <p className="debrief__lens-headline">{lens.headline}</p>
+    {lens.quote && <blockquote className="debrief__quote">{lens.quote}</blockquote>}
+    <p className="debrief__lens-going"><b>China came to this summit to:</b> {lens.mandate}</p>
+    {lens.anchors.length > 0 && <details className="debrief__more">
+      <summary>Where these positions come from ({lens.anchors.length} sourced facts)</summary>
+      <ul className="debrief__plain">{lens.anchors.map(anchor => <li key={anchor.text}>{anchor.text}{' '}
+        {anchor.source_ids.map(id => <a key={id} className="debrief__source" href={href('research', lens.id, id)}>{id}</a>)}</li>)}</ul>
+    </details>}
+  </section>;
+}
+
 export function DebriefScreen() {
   const { config } = useConfig();
   const { view: { state, derived }, actions } = useGame();
@@ -78,6 +105,7 @@ export function DebriefScreen() {
   const changed = state.clauses.filter(reworded);
   const unchanged = state.clauses.filter(clause => !reworded(clause));
 
+  const lens = chinaLens(config, state);
   const seats = config.scenario.seats.length;
   const absentNames = (state.outcome?.absent_major ?? []).map(id => get(id).name);
   const attendedLine = derived.present.length + ' of ' + seats + ' delegations attended'
@@ -108,6 +136,8 @@ export function DebriefScreen() {
         </p>)}
       </div>}
     </section>
+
+    {lens && <ChinaLensCard lens={lens} />}
 
     <p className="t-eyebrow debrief__more-label">More detail</p>
     <Fold title="Who came, and why">

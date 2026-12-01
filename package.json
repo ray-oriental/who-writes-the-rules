@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:browser": "node tests/browser-smoke.mjs && node tests/onboarding-smoke.mjs && node tests/team-smoke.mjs",
+    "test:browser": "node tests/browser-smoke.mjs && node tests/onboarding-smoke.mjs && node tests/team-smoke.mjs && node tests/modes-smoke.mjs",
     "check:public": "node tools/check-public-tree.mjs",
     "check-config": "vitest run tests/config.test.ts",
     "proxy": "node tools/llm-proxy.mjs"

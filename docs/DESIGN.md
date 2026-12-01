@@ -149,7 +149,7 @@ for each delegation d (非玩家):
 1. 被玩家点名的代表团优先；
 2. 其次是与玩家刚提出的条款冲突最大的代表团（按红线和必得项计算）；
 3. 主席在需要时插话（控场、提醒剩余轮数）；
-4. 每轮最多 `max_responders` 个回应者（默认 3）。
+4. 每轮最多 `max_responders` 个回应者（v0.6 起默认 7，即在场的每个代表团都回应；引擎仍以在场人数为上限）。
 
 **玩家可执行的动作** [建议]：
 
@@ -322,7 +322,7 @@ config/
 ```yaml
 rounds_per_cycle: 5
 max_cycles: 3
-max_responders_per_round: 3
+max_responders_per_round: 7
 private_talks_per_cycle: 1
 voting_mode: all_delegations      # all_delegations | states_only
 pass_rule:

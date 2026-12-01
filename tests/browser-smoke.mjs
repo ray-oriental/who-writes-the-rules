@@ -89,6 +89,7 @@ try {
   await button('See outcome').click();
   await button('Open debrief').click();
   await heading('Summit debrief').waitFor();
+  await heading(/^(Seen from Beijing|How China’s positions fared)/).waitFor();
   await button('Continue to follow-up questions').click();
   await button('Finish').click();
   await button('New game').waitFor();

@@ -2,7 +2,7 @@
 rounds_per_cycle: 5
 max_cycles: 3
 min_responders_per_round: 2
-max_responders_per_round: 3
+max_responders_per_round: 7 # every delegation at the table replies to each statement
 allow_early_report_after: 3
 min_clauses_to_vote: 2
 voting_mode: all_delegations

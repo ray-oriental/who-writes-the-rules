@@ -84,3 +84,54 @@
   margin-top: var(--space-6);
   border-top: 0;
 }
+
+/* Plain-language summary above the formal brief */
+.rolecard__quick {
+  margin-bottom: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background: var(--accent-tint);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+}
+
+.rolecard__quick-title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  margin-bottom: var(--space-3);
+}
+
+.rolecard__quick-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.rolecard__quick-list > div {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 10rem) 1fr;
+  gap: var(--space-3);
+  line-height: var(--leading);
+}
+
+.rolecard__quick-list dt {
+  font-weight: var(--weight-bold);
+  color: var(--accent-strong);
+}
+
+.rolecard__quick-list dd {
+  margin: 0;
+}
+
+.rolecard__quick-note {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+@media (max-width: 640px) {
+  .rolecard__quick-list > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

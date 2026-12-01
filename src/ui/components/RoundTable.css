@@ -30,7 +30,7 @@
 
 .rt__center-sub {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   fill: var(--ink-3);
@@ -81,7 +81,7 @@
 
 .rt__you {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 650;
   letter-spacing: 0.14em;
   fill: var(--ink);
@@ -211,7 +211,7 @@
 
 .rt__trust text {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 650;
   fill: var(--ink-3);
 }

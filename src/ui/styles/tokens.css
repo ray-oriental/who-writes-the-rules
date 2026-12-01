@@ -57,10 +57,10 @@
   --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif;
   --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace;
 
-  --text-xs: 0.75rem; /* 12 — captions, badges, legend */
-  --text-sm: 0.8125rem; /* 13 — meta, labels */
-  --text-md: 0.9375rem; /* 15 — body */
-  --text-lg: 1.0625rem; /* 17 — document body, lead */
+  --text-xs: 0.8125rem; /* 13 — captions, badges, legend */
+  --text-sm: 0.875rem; /* 14 — meta, labels */
+  --text-md: 1rem; /* 16 — body */
+  --text-lg: 1.125rem; /* 18 — document body, lead */
   --text-xl: 1.375rem; /* 22 — section titles */
   --text-2xl: 1.875rem; /* 30 — page titles */
   --text-3xl: 2.625rem; /* 42 — title screen only */

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { DelegationConfig, Id } from '../../engine/types';
 import { useConfig, useGame } from '../../game/context';
 import { Button } from '../components/Button';
@@ -7,6 +7,7 @@ import { RadioCards } from '../components/Forms';
 import { RoundTable, RoundTableLegend, type SeatStatus } from '../components/RoundTable';
 import { useDelegations } from '../lib/delegations';
 import { useCentreClicks, useKonami } from '../lib/easterEggs';
+import { CHINA_SEAT, PLAY_MODES, seatsFor, usePlayMode } from '../lib/playMode';
 import './Seat.css';
 
 const DIFFICULTY: Record<DelegationConfig['difficulty'], string> = {
@@ -42,10 +43,19 @@ export function SeatScreen() {
   const { all, get } = useDelegations();
   const [selected, setSelected] = useState<Id | null>(null);
   const [hover, setHover] = useState<Id | null>(null);
+  const [mode, setMode] = usePlayMode();
   const coffee = useKonami();
   const { toast, onCentreClick } = useCentreClicks();
   const s = config.scenario;
-  const playable = (id: Id) => !!get(id).config?.playable;
+  const offered = seatsFor(mode, s.seats);
+  const chinaOnly = mode === 'china_only' && offered.length === 1;
+  const playable = (id: Id) => !!get(id).config?.playable && offered.includes(id);
+
+  // China-only mode has exactly one seat to take, so it starts chosen.
+  useEffect(() => {
+    if (chinaOnly) setSelected(CHINA_SEAT);
+    else setSelected(current => (current && offered.includes(current) ? current : null));
+  }, [chinaOnly]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const status: Record<Id, SeatStatus> = {};
   for (const id of s.seats) status[id] = id === selected ? 'player' : 'present';
@@ -68,6 +78,29 @@ export function SeatScreen() {
               <li><strong>2. Negotiate</strong> test clauses with those who come.</li>
               <li><strong>3. Vote</strong> on the draft and see who backed it.</li>
             </ol>
+            <p className="seat__guide-note">
+              You win by getting the text passed without crossing your delegation’s red lines. AI speaks for the other
+              delegations; the game’s rules decide who comes and how they vote. Stuck? Press Help at any time.
+            </p>
+          </section>
+
+          <section className="seat__mode" aria-labelledby="seat-mode">
+            <h2 id="seat-mode" className="t-eyebrow">Game mode</h2>
+            <div className="seat__mode-options" role="radiogroup" aria-labelledby="seat-mode">
+              {PLAY_MODES.map((item) => (
+                <label key={item.id} className={'seat__mode-option' + (mode === item.id ? ' is-on' : '')}>
+                  <input
+                    type="radio"
+                    name="play-mode"
+                    value={item.id}
+                    checked={mode === item.id}
+                    onChange={() => setMode(item.id)}
+                  />
+                  <span className="seat__mode-label">{item.label}</span>
+                  <span className="seat__mode-hint">{item.hint}</span>
+                </label>
+              ))}
+            </div>
           </section>
 
           <section className="l-stack" aria-labelledby="seat-choose">
@@ -89,8 +122,8 @@ export function SeatScreen() {
                 leading: <DelegationBadge id={d.id} />,
                 title: d.name,
                 description: d.config?.summary,
-                disabled: !d.config?.playable,
-                disabledReason: 'Played by AI',
+                disabled: !playable(d.id),
+                disabledReason: d.config?.playable ? 'Played by AI in China-only mode' : 'Played by AI',
                 meta: d.config && (
                   <>
                     <Difficulty level={d.config.difficulty} />
@@ -112,7 +145,7 @@ export function SeatScreen() {
               >
                 {selected ? `Take the ${get(selected).name} seat` : 'Choose a seat'}
               </Button>
-              {playable('china') && (
+              {!chinaOnly && playable('china') && (
                 <Button variant="quiet" size="sm" onClick={() => actions.chooseSeat('china')}>
                   Start as China
                 </Button>

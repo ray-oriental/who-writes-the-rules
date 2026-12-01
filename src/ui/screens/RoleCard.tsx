@@ -3,6 +3,8 @@ import { Button } from '../components/Button';
 import { DelegationBadge } from '../components/DelegationBadge';
 import { DocPara, DocQuote, DocSection, Document } from '../components/Document';
 import { useDelegations } from '../lib/delegations';
+import { votesNeeded } from '../lib/help';
+import { usePlayMode } from '../lib/playMode';
 import './RoleCard.css';
 
 export function RoleCardScreen() {
@@ -17,8 +19,44 @@ export function RoleCardScreen() {
   let section = 0;
   const next = () => ++section;
 
+  const [mode] = usePlayMode();
+  const seats = config.scenario.seats.length;
+  const myRedLines = d.red_lines.map((r) => r.label.toLowerCase());
   return (
     <div className="l-page rolecard">
+      <section className="rolecard__quick" aria-labelledby="rolecard-quick">
+        <h2 id="rolecard-quick" className="rolecard__quick-title">
+          In one minute
+        </h2>
+        <dl className="rolecard__quick-list">
+          <div>
+            <dt>Your job</dt>
+            <dd>
+              Act as the {s.player_role.toLowerCase()} of the {d.name} delegation. Get a testing standard through a vote of
+              the {seats} delegations that meet at this summit.
+            </dd>
+          </div>
+          <div>
+            <dt>You win when</dt>
+            <dd>
+              At least {votesNeeded(seats)} of {seats} vote yes and nothing in the text crosses your red lines
+              {myRedLines.length > 0 && <> ({myRedLines.join('; ')})</>}. The more delegations sign, the stronger the result.
+            </dd>
+          </div>
+          <div>
+            <dt>How you win support</dt>
+            <dd>Invite the right delegations, then argue, reword clauses or make an offer until they move from Against to For.</dd>
+          </div>
+          <div>
+            <dt>What the AI does</dt>
+            <dd>
+              It speaks for the other delegations. The rules, not the AI, decide who attends and how each one votes.
+            </dd>
+          </div>
+        </dl>
+        <p className="rolecard__quick-note">The Help button at the top explains the game again whenever you need it.</p>
+      </section>
+
       <Document
         titleAs="h1"
         kicker="Delegation brief · Restricted"
@@ -112,9 +150,11 @@ export function RoleCardScreen() {
       </Document>
 
       <div className="l-actions l-actions--end rolecard__actions">
-        <Button variant="quiet" onClick={actions.newGame}>
-          Choose another seat
-        </Button>
+        {mode !== 'china_only' && (
+          <Button variant="quiet" onClick={actions.newGame}>
+            Choose another seat
+          </Button>
+        )}
         <Button variant="primary" size="lg" icon="arrow-right" onClick={actions.leaveRoleCard}>
           Proceed to the summit
         </Button>
