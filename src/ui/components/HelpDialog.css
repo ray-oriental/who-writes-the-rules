@@ -1,0 +1,70 @@
+.help {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.help__summary {
+  font-size: var(--text-lg);
+  line-height: var(--leading-doc);
+  color: var(--ink);
+}
+
+.help__section {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.help__title {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  color: var(--ink);
+  padding-bottom: var(--space-1);
+  border-bottom: var(--hairline);
+}
+
+.help__list {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.4em;
+  line-height: var(--leading-doc);
+}
+
+.help__list--plain {
+  list-style: disc;
+}
+
+.help__terms {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.help__term {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) 1fr;
+  gap: var(--space-3);
+  line-height: var(--leading-doc);
+}
+
+.help__term dt {
+  font-weight: var(--weight-bold);
+  color: var(--ink-2);
+}
+
+.help__term dd {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .help__term {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* Header strip: Help and text-size buttons */
+.app-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}

@@ -132,6 +132,39 @@ export function AttendanceScreen() {
   const quorum = derived.quorum_met;
   const disabled = !!busy || !done;
 
+  const secondary = (
+    <div className="attendance__choices">
+      {derived.can_reconvene && (
+        <div className="attendance__choice">
+          <Button
+            variant={quorum ? 'secondary' : 'primary'}
+            size={quorum ? 'md' : 'lg'}
+            iconBefore="refresh"
+            disabled={disabled}
+            onClick={actions.reconvene}
+          >
+            {state.track === 2 ? 'Return to the official summit' : 'Reconvene (' + attemptsLeft + ' left)'}
+          </Button>
+          <p className="t-meta">
+            {state.track === 2
+              ? 'Take what the experts agreed back to an official meeting.'
+              : 'Start again with a different forum, agenda or guest list, for example to bring back a delegation that stayed away.'}
+          </p>
+        </div>
+      )}
+      {derived.can_start_track2 && (
+        <div className="attendance__choice">
+          <Button variant="secondary" disabled={disabled} onClick={() => void actions.startTrack2()}>
+            Open the expert channel
+          </Button>
+          <p className="t-meta">
+            A short technical-only side meeting, usable once. What it agrees is carried into the official meeting.
+          </p>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <div className="l-page attendance">
       <ScreenHead
@@ -202,28 +235,19 @@ export function AttendanceScreen() {
                   Enter the room
                 </Button>
               )}
-              {done && derived.can_reconvene && (
-                <Button
-                  variant={quorum ? 'secondary' : 'primary'}
-                  size={quorum ? 'md' : 'lg'}
-                  iconBefore="refresh"
-                  disabled={disabled}
-                  onClick={actions.reconvene}
-                >
-                  {state.track === 2 ? 'Return to the official summit' : 'Reconvene (' + attemptsLeft + ' left)'}
-                </Button>
-              )}
-              {done && derived.can_start_track2 && (
-                <Button variant="secondary" disabled={disabled} onClick={() => void actions.startTrack2()}>
-                  Open the expert channel
-                </Button>
-              )}
+              {done && !quorum && secondary}
               {done && !quorum && (
                 <Button variant="danger" disabled={disabled} onClick={actions.concede}>
                   Concede
                 </Button>
               )}
             </div>
+            {done && quorum && (derived.can_reconvene || derived.can_start_track2) && (
+              <details className="attendance__other">
+                <summary>Not happy with who came? Other options</summary>
+                {secondary}
+              </details>
+            )}
           </section>
 
           {letters.length > 0 && (

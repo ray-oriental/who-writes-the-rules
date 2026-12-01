@@ -12,6 +12,7 @@ import { RoundTable } from '../components/RoundTable';
 import { cx, listNames, useDelegations } from '../lib/delegations';
 import { chairAside } from '../lib/easterEggs';
 import { tableStatus } from '../lib/play';
+import { STAGE_LAYOUTS, useStageLayout } from '../lib/stageLayout';
 import './Summit.css';
 import './Negotiate.css';
 
@@ -73,6 +74,8 @@ export function NegotiateScreen() {
   const { view: { state, derived, busy }, actions } = useGame();
   const { get } = useDelegations();
   const [text, setText] = useState('');
+  const [layout, setLayout] = useStageLayout();
+  const stage = layout === 'stage';
   const aside = chairAside(text);
   const [address, setAddress] = useState('');
   const [builder, setBuilder] = useState<{ template?: Id } | null>(null);
@@ -241,6 +244,8 @@ export function NegotiateScreen() {
             <h2 className="neg__title">Discussion</h2>
             <p className="t-meta t-num">{state.cycle > 1 && <>Cycle {state.cycle}{' · '}</>}
               <span>{complete} of {derived.rounds_in_cycle} rounds complete</span></p>
+            {state.track === 1 && complete < config.rules.allow_early_report_after && <p className="t-meta">
+              You can ask for the report after round {config.rules.allow_early_report_after}; you need not play all {derived.rounds_in_cycle}.</p>}
           </div>
           <div className="l-cluster">
             {canJumpToLatest && <Button size="sm" variant="quiet" onClick={() => {
@@ -250,6 +255,10 @@ export function NegotiateScreen() {
                 list.scrollTop = list.scrollHeight;
               }
             }}>Jump to latest</Button>}
+            <div className="neg__layout" role="group" aria-label="Page layout">
+              {STAGE_LAYOUTS.map(item => <button key={item.id} type="button" className={cx('neg__layout-btn', layout === item.id && 'is-on')}
+                aria-pressed={layout === item.id} onClick={() => setLayout(item.id)}>{item.label}</button>)}
+            </div>
             <Chip tone="info">{state.track === 2 ? 'Expert channel' : 'Official negotiation'}</Chip>
           </div>
         </header>
@@ -408,7 +417,7 @@ export function NegotiateScreen() {
         <h2 className="neg__title">The room</h2>
         <div className="neg__table">
           <RoundTable seats={config.scenario.seats} status={table} marks={leanings} highlight={ringSeat}
-            size={260} centerLabel={state.track === 1 ? 'Summit' : 'Expert table'}
+            size={stage ? 420 : 260} centerLabel={state.track === 1 ? 'Summit' : 'Expert table'}
             label="Round table: who is at the negotiation" />
         </div>
         <ul className="neg__lean" aria-label="How each delegation leans on the draft">

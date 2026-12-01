@@ -278,3 +278,39 @@
 .debrief__fold[open] > summary {
   margin-bottom: var(--space-3);
 }
+
+/* "Seen from Beijing": ties the game back to Chinese diplomacy */
+.debrief__lens {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background: var(--paper-raised);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--info);
+  border-radius: var(--radius-lg);
+}
+
+.debrief__lens-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-xl);
+}
+
+.debrief__lens-headline {
+  font-size: var(--text-lg);
+  line-height: var(--leading-doc);
+}
+
+.debrief__lens-going {
+  color: var(--ink-2);
+}
+
+.debrief__source {
+  display: inline-block;
+  margin-right: var(--space-1);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}

@@ -28,6 +28,18 @@ try {
     await heading('How to play').waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     await screenshot('onboarding');
+    // Help is reachable before the game starts and explains the goal and the AI's role.
+    await button('Help').click();
+    await heading('How this game works').waitFor();
+    await page.getByText('The AI never decides anything', { exact: false }).waitFor();
+    await button('Back to the game').click();
+    // The text-size button scales the whole page without horizontal overflow.
+    await page.getByRole('button', { name: /^Text size/ }).click();
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.textscale), 'large');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    await page.getByRole('button', { name: /^Text size/ }).click();
+    await page.getByRole('button', { name: /^Text size/ }).click();
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.textscale), 'standard');
     await button('Start as China').click();
     await button('Proceed to the summit').click();
     await page.getByRole('group', { name: 'Forum', exact: true }).getByText(venue, { exact: true }).click();

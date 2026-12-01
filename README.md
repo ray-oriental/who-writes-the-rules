@@ -47,6 +47,10 @@ The maintainer runs `node tools/apply-config-pack.mjs pack.json` from the checko
 then `npm run check-config`, reviews the changes and commits them.
 Import a teammate's pack in the editor to try it in another browser.
 
+## Game modes and displays
+
+On the seat screen, **Game mode** offers *Any seat* or *China only* (the China delegation is preselected and the AI plays everyone else). Add `?mode=china` to the page address to open the game in China-only mode. On the negotiate page, **Standard / Big screen** switches the layout; the big-screen layout uses the whole window and larger type for a projector or wall display, and `?layout=stage` opens it directly. A window at least 1700 px wide starts on it unless a choice was saved. The **Aa** button in the progress bar changes the text size, and **Help** explains the rules at any time. Every delegation at the table replies to each of your statements.
+
 ## Optional model connection
 
 **Local Ollama**. With Ollama running, start the game using `npm run dev`. In Settings select **OpenAI-compatible endpoint** and **Local Ollama**, enter an installed model such as `qwen3:4b`, leave the API key blank, and choose **Test connection**. Keep **Request JSON mode** selected. Open the Vite URL for this mode so Ollama accepts the browser origin. The downloaded HTML still opens directly in offline mode.

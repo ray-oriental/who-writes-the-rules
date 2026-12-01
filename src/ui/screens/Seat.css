@@ -82,6 +82,12 @@
   color: var(--ink);
 }
 
+.seat__guide-note {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  max-width: 64ch;
+}
+
 .seat__about summary {
   cursor: pointer;
   font-weight: var(--weight-medium);
@@ -104,4 +110,49 @@
   font-size: var(--text-sm);
   color: var(--ink-2);
   text-align: center;
+}
+
+/* Game mode: any seat, or China only */
+.seat__mode {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.seat__mode-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.seat__mode-option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-2);
+  align-items: baseline;
+  padding: var(--space-2) var(--space-3);
+  border: var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  background: var(--paper-raised);
+  cursor: pointer;
+}
+
+.seat__mode-option.is-on {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.seat__mode-label {
+  font-weight: var(--weight-bold);
+}
+
+.seat__mode-hint {
+  grid-column: 2;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+@media (max-width: 700px) {
+  .seat__mode-options {
+    grid-template-columns: 1fr;
+  }
 }

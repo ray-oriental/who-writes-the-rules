@@ -662,3 +662,111 @@
   font-size: var(--text-sm);
   color: var(--ink-3);
 }
+
+/* Larger text no longer fits the fixed-height workspace: let the page scroll and give the transcript a fixed height. */
+html[data-textscale='large'] .neg.l-page,
+html[data-textscale='largest'] .neg.l-page {
+  height: auto;
+  min-height: var(--neg-h, 560px);
+  overflow: visible;
+}
+
+html[data-textscale='large'] .neg .neg__transcript,
+html[data-textscale='largest'] .neg .neg__transcript {
+  flex: none;
+  height: clamp(18rem, 48dvh, 36rem);
+}
+
+html[data-textscale='large'] .neg__room,
+html[data-textscale='largest'] .neg__room,
+html[data-textscale='large'] .neg__draft-body,
+html[data-textscale='largest'] .neg__draft-body {
+  overflow: visible;
+}
+
+/* ───────── Layout switch ───────── */
+
+.neg__layout {
+  display: inline-flex;
+  border: var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.neg__layout-btn {
+  padding: 2px var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.neg__layout-btn.is-on {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+/* ───────── Big-screen layout (projector, wall display) ─────────
+   The page uses the whole width, the three columns get wider, and the things a room reads from a distance
+   (the transcript, who leans which way, the tally and the round table) get larger. */
+
+html[data-layout='stage'] {
+  --page-wide: min(2400px, 100%);
+}
+
+html[data-layout='stage'] .neg .neg__grid {
+  grid-template-columns: clamp(22rem, 24vw, 40rem) minmax(0, 1fr) clamp(24rem, 26vw, 44rem);
+}
+
+html[data-layout='stage'] .neg__room {
+  padding-right: var(--space-6);
+}
+
+html[data-layout='stage'] .neg__table {
+  max-width: 420px;
+}
+
+html[data-layout='stage'] .neg__title {
+  font-size: clamp(1.4rem, 1.4vw, 2.2rem);
+}
+
+html[data-layout='stage'] .neg .summit-message p {
+  font-size: clamp(1.2rem, 1.2vw, 1.9rem);
+  line-height: 1.5;
+}
+
+html[data-layout='stage'] .neg .summit-message {
+  padding: var(--space-4);
+}
+
+html[data-layout='stage'] .neg__lean-row {
+  min-height: 3.2rem;
+}
+
+html[data-layout='stage'] .neg__lean-word {
+  font-size: clamp(1.1rem, 1.1vw, 1.7rem);
+}
+
+html[data-layout='stage'] .neg__tally,
+html[data-layout='stage'] .neg__effect {
+  font-size: clamp(1.15rem, 1.15vw, 1.8rem);
+}
+
+html[data-layout='stage'] .neg-clause__text {
+  font-size: clamp(1.15rem, 1.15vw, 1.8rem);
+  line-height: 1.5;
+}
+
+html[data-layout='stage'] .neg .neg__composer textarea,
+html[data-layout='stage'] .neg__ideas button {
+  font-size: clamp(1.05rem, 1.05vw, 1.6rem);
+}
+
+/* A stage layout still has to fit a normal-height window: keep the fixed workspace, scroll inside the columns. */
+@media (max-width: 1100px) {
+  html[data-layout='stage'] .neg .neg__grid {
+    grid-template-columns: 250px minmax(0, 1fr) 280px;
+  }
+}

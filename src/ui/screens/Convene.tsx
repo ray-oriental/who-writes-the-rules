@@ -9,10 +9,6 @@ import { RoundTable, RoundTableLegend, type SeatStatus } from '../components/Rou
 import { listNames, useDelegations } from '../lib/delegations';
 import './Convene.css';
 
-function humanise(category: string): string {
-  return category.replace(/_/g, ' ');
-}
-
 export function ConveneScreen() {
   const { config } = useConfig();
   const { view, actions } = useGame();
@@ -72,7 +68,6 @@ export function ConveneScreen() {
     value: s.id,
     title: s.label,
     description: s.description,
-    meta: s.categories.map(humanise).join(' · '),
   }));
 
   const formatOptions = config.convene.formats.map((f) => {

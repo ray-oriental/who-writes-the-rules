@@ -4,10 +4,12 @@ import type { Busy, GameView } from '../game/api';
 import { useConfig, useGame, useSettings } from '../game/context';
 import { Button } from './components/Button';
 import { Banner, TypingDots } from './components/Misc';
+import { HelpDialog } from './components/HelpDialog';
 import { PhaseBar } from './components/PhaseBar';
 import { DevScreen } from './dev/DevScreen';
 import { cx } from './lib/delegations';
 import { nextRestartLine } from './lib/easterEggs';
+import { TEXT_SCALES, nextTextScale, useTextScale } from './lib/textScale';
 import { href, useRoute, type Route } from './router';
 import { AttendanceScreen } from './screens/Attendance';
 import { ConveneScreen } from './screens/Convene';
@@ -232,6 +234,9 @@ export function App() {
   const { view, actions } = useGame();
   const { config } = useConfig();
   const { state, busy, error } = view;
+  const [helpOpen, setHelpOpen] = useState(false);
+  const [textScale, setTextScale] = useTextScale();
+  const textScaleLabel = TEXT_SCALES.find(item => item.id === textScale)?.label ?? 'Standard text';
   const inCycle = state.phase === 'negotiate' || state.phase === 'report' || state.phase === 'vote';
   const detail = inCycle && state.track === 1 ? `Cycle ${state.cycle} of ${config.rules.max_cycles}` : undefined;
 
@@ -310,6 +315,14 @@ export function App() {
                   </>
                 )}
               </p>
+              <span className="app-tools">
+                <Button size="sm" variant="quiet" aria-haspopup="dialog" onClick={() => setHelpOpen(true)}>Help</Button>
+                <Button size="sm" variant="quiet" title={`${textScaleLabel}. Click to change the text size.`}
+                  aria-label={`Text size: ${textScaleLabel}. Click to change.`}
+                  onClick={() => setTextScale(nextTextScale(textScale))}>
+                  Aa{textScale === 'standard' ? '' : textScale === 'large' ? ' +' : ' ++'}
+                </Button>
+              </span>
               {state.phase !== 'seat' && <RestartButton onRestart={actions.newGame} disabled={!!busy} />}
             </div>
           </div>
@@ -332,6 +345,7 @@ export function App() {
       <main id="main" className="app-main" tabIndex={-1}>
         {screen}
       </main>
+      {route.name === 'play' && <HelpDialog open={helpOpen} onClose={() => setHelpOpen(false)} />}
     </div>
   );
 }

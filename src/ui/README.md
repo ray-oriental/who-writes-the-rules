@@ -122,3 +122,11 @@ Team pages for adding and editing delegations without touching YAML. Data comes 
 ## Play-screen pattern (v0.5)
 
 Every play screen after Seat shows a Restart button (one-step confirm, gallery data kept) beside the progress bar and a one-line "Your task" strip under it. Screens lead with the result and one primary action; role card details, decline letters, stances, the meeting format picker, report deliberation, vote statements and debrief sections sit in disclosures. There is no opening quiz; the closing quiz is optional (Skip or Finish).
+
+## Help, text size and the China lens (v0.6)
+
+A Help button and an `Aa` text-size button sit beside the progress bar on every play screen. `components/HelpDialog.tsx` renders `lib/help.ts`, whose numbers come from `config.rules`; extend that file, not the dialog, when a rule changes. `lib/textScale.ts` scales the root font size (every size is a rem), stores the choice under `wwtr.ui.textscale` and sets `html[data-textscale]` so a layout that cannot stay fixed-height at larger sizes (Negotiate) can switch to a scrolling one; it deliberately lives outside the frozen settings contract. `lib/chinaLens.ts` builds the debrief card "Seen from Beijing" from the China delegation file and the game state; it adds no new config fields and returns `null` when the scenario has no China seat.
+
+### Play mode and big-screen layout (v0.6)
+
+`lib/playMode.ts` stores the game mode (`open` or `china_only`) under `wwtr.ui.playmode`; `?mode=china` in the address overrides it. `seatsFor` is the only place that decides which seats a mode offers. `lib/stageLayout.ts` stores the negotiation layout (`standard` or `stage`) under `wwtr.ui.negotiatelayout`, sets `html[data-layout]` while the negotiate page is mounted, and `?layout=stage` overrides it. Big-screen rules live at the end of `screens/Negotiate.css` under `html[data-layout='stage']`; add new large-display tweaks there, not in the base rules. Both live outside the frozen settings contract, like `lib/textScale.ts`.
